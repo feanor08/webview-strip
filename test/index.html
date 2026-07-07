@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>WVST loading…</title>
+<style>
+  /* Sized for the 600x480 cluster; also fine on desktop. */
+  html, body { margin:0; padding:0; background:#0d1117; color:#e6edf3;
+               font:12px/1.45 -apple-system, Roboto, "Segoe UI", sans-serif; }
+  #banner { padding:10px 12px; font-size:15px; font-weight:700; letter-spacing:.3px; }
+  #banner.ok   { background:#0f3d1e; color:#3fb950; }
+  #banner.warn { background:#3d2e0f; color:#d29922; }
+  #banner.bad  { background:#3d0f14; color:#f85149; }
+  #banner.run  { background:#161b22; color:#8b949e; }
+  #env { padding:6px 12px; color:#8b949e; font-size:10.5px; border-bottom:1px solid #21262d;
+         word-break:break-all; }
+  #env b { color:#c9d1d9; }
+  h2 { font-size:12px; text-transform:uppercase; letter-spacing:1px; color:#8b949e;
+       margin:12px 12px 4px; }
+  table { width:calc(100% - 24px); margin:0 12px 4px; border-collapse:collapse; }
+  td { padding:3px 6px; border-bottom:1px solid #21262d; vertical-align:top; }
+  td.name { width:34%; color:#c9d1d9; white-space:nowrap; }
+  td.stat { width:14%; font-weight:700; white-space:nowrap; }
+  td.detail { color:#8b949e; word-break:break-word; }
+  .pass { color:#3fb950; }   /* required present & working / forbidden stripped */
+  .fail { color:#f85149; }   /* required broken / forbidden still present     */
+  .info { color:#58a6ff; }
+  .pend { color:#8b949e; }
+  #actions { padding:10px 12px 4px; }
+  button { background:#21262d; color:#e6edf3; border:1px solid #30363d; border-radius:6px;
+           padding:6px 14px; font-size:12px; margin-right:8px; }
+  button:active { background:#30363d; }
+  details { margin:8px 12px 20px; color:#8b949e; }
+  summary { cursor:pointer; font-size:11px; }
+  pre { background:#161b22; border:1px solid #21262d; border-radius:6px; padding:8px;
+        font-size:9.5px; white-space:pre-wrap; word-break:break-all; max-height:180px; overflow:auto; }
+</style>
+</head>
+<body>
+  <div id="banner" class="run">Running probes…</div>
+  <div id="env">collecting environment…</div>
+  <h2>Required — must work (Nav applet contract)</h2>
+  <table><tbody id="required"></tbody></table>
+  <h2>Forbidden — must be stripped / inert</h2>
+  <table><tbody id="forbidden"></tbody></table>
+  <h2>Info — no verdict, recorded for the report</h2>
+  <table><tbody id="informational"></tbody></table>
+  <div id="actions">
+    <button id="rerun">Re-run</button>
+    <button id="copy">Copy JSON</button>
+  </div>
+  <details><summary>Raw JSON report</summary><pre id="raw">(pending)</pre></details>
+  <script src="index.js"></script>
+</body>
+</html>
