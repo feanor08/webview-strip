@@ -7,7 +7,7 @@ Maps **JavaScript** API inside a WebView (fixed by the Google agreement — the
 regular Maps SDK is not an option), so the engine must remain a real Chromium.
 
 **Status: PLANNING COMPLETE — no implementation started.**
-Scope decision (2026-07-05): all other WebView consumers (samwise speed test,
+Scope decision: all other WebView consumers (samwise speed test,
 Road Rash WebView build, legacy jagermeister maps) are **dropped**, not supported.
 
 ## What's in this folder
@@ -15,6 +15,7 @@ Road Rash WebView build, legacy jagermeister maps) are **dropped**, not supporte
 | Path | What it is |
 |---|---|
 | [`WEBVIEW_STRIP_PLAN.md`](WEBVIEW_STRIP_PLAN.md) | **Start here.** Full engineering runbook: decision record (D1–D10), the frozen keep/strip browser contract (§4), phase-by-phase commands with exit gates (§6–§11), risks, staffing/sequencing, quarterly-rebase procedure, final `args.gn` + patch-stack appendices. |
+| [`BUILD.md`](BUILD.md) | How to actually produce the APK: host requirements, depot_tools/`fetch android` setup, milestone checkout, `gn gen` + `autoninja`, APK verification (`aapt`, `supersize`), device install and re-signing, AOSP prebuilt swap, iteration loop, troubleshooting. |
 | [`test/index.html`](test/index.html) + [`test/index.js`](test/index.js) | **WVST** — the browser-contract verification harness. 19 REQUIRED probes (must work for the map) + 20 FORBIDDEN probes (must be stripped/inert) + INFO rows. Run it against every build; the goal is the green "STRIPPED & NAV-READY" banner. |
 
 Directories created during execution (don't exist yet): `gn-history/` (one `args.gn`
@@ -34,7 +35,7 @@ python3 -m http.server 8000
 ```
 Expected on any stock browser: all REQUIRED **PASS**, most FORBIDDEN **PRESENT**
 (red). That is correct — it proves the probes work and shows what stripping will
-remove. Verified 2026-07-05 on stock Chromium 148: 19/19 REQUIRED pass, 20/20
+remove. Verified on stock Chromium 148: 19/19 REQUIRED pass, 20/20
 FORBIDDEN detected. A REQUIRED failure on stock desktop Chrome means a harness
 bug — fix the harness before trusting it against device builds.
 
@@ -69,5 +70,5 @@ check — see plan §11.
   (package `com.android.webview`) need **no changes**.
 - Hard prerequisite: Linux x86_64 builder (16+ cores, 64 GB RAM, 250 GB SSD).
   Macs cannot build Android Chromium.
-- Standing cost after shipping: quarterly Chromium rebase (~3–5 days) — plan §14.
+- Standing cost after shipping: a quarterly Chromium rebase — plan §14.
 - Never trigger CI; land via PR per the internal builder-repo policy.
